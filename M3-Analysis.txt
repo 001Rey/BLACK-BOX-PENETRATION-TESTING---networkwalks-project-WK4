@@ -1,0 +1,50 @@
+MILESTONE 3 – DATA EXTRACTION AND ANALYSIS
+Target: medirozahospital.com
+
+1. DISCOVERY
+A publicly accessible directory was discovered at:
+https://medirozahospital.com/old/
+
+Directory listing exposed:
+mediroza_db_backup_2019.sql
+
+2. EVIDENCE
+Original evidence filename:
+evidence/mediroza_db_backup_2019.sql
+
+SHA-256:
+15d8b49ae104b073d5b0a7289189bdc3940bbab96168e9bdac882ac59feed257
+
+HTTP response:
+Status: HTTP/2 200
+Content-Type: text/x-sql
+Content-Length: 6346 bytes
+Server: LiteSpeed
+
+3. STAFF DATA
+Employee records: 30
+Total monthly payroll: ZAR 2,027,000
+Highest monthly salary: ZAR 160,000
+Lowest monthly salary: ZAR 19,000
+Average monthly salary: ZAR 67,566.67
+
+4. SHAREHOLDER DATA
+Shareholder records: 10
+Combined ownership: 100%
+
+5. SECURITY FINDING
+The SQL database backup was accessible without authentication through a publicly exposed directory. The backup contained employee personal information, salary records, and shareholder ownership details.
+
+6. IMPACT
+An unauthorized party could obtain confidential employee, financial, and corporate ownership information. Exposed personal identifiers and contact details could also facilitate identity-related fraud or targeted attacks.
+
+7. RECOMMENDATIONS
+- Remove database backups from publicly accessible web directories.
+- Disable directory listing.
+- Store backups outside the web root.
+- Restrict backup access using appropriate access controls.
+- Review server access logs for possible unauthorized downloads.
+- Rotate any credentials exposed in the backup.
+- Establish secure backup retention, access-control, and monitoring procedures.
+
+END OF M3 ANALYSIS
